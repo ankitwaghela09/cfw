@@ -4,46 +4,92 @@ import (
 	"testing"
 )
 
-func TestInspectorRuleMatch(t *testing.T) {
-	r := &Rule{ID: "1", Name: "Modbus", Protocol: ProtocolModbusTCP, Action: ActionDeny, Enabled: true}
-	if r.Protocol != ProtocolModbusTCP || r.Action != ActionDeny {
-		t.Fatal("rule fields not set correctly")
-	}
-}
-
-func TestInspectorEvaluate(t *testing.T) {
-	i := NewInspector(Config{Enabled: true})
-	i.AddRule(&Rule{ID: "1", Name: "Modbus Block", Protocol: ProtocolModbusTCP, Action: ActionDeny, Enabled: true})
-
-	action, rule := i.Evaluate(ProtocolModbusTCP, []byte{0x01, 0x03, 0x00})
-	if action != ActionDeny || rule == nil || rule.ID != "1" {
-		t.Fatalf("expected deny, got %v %+v", action, rule)
-	}
-
-	action, rule = i.Evaluate(ProtocolMQTT, []byte{0x01, 0x03, 0x00})
-	if action != ActionAllow || rule != nil {
-		t.Fatalf("expected allow for different protocol, got %v %+v", action, rule)
-	}
-}
-
-func TestInspectorDisabled(t *testing.T) {
-	i := NewInspector(Config{Enabled: false})
-	i.AddRule(&Rule{ID: "1", Name: "test", Protocol: ProtocolModbusTCP, Action: ActionDeny, Enabled: true})
-
-	action, _ := i.Evaluate(ProtocolModbusTCP, []byte{})
-	if action != ActionAllow {
-		t.Fatalf("expected allow when disabled, got %v", action)
+func TestInspectorConfig(t *testing.T) {
+	i := NewInspector(Config{Enabled: true, ModbusEnabled: true, BACnetEnabled: true, MQTTEnabled: true})
+	cfg := i.Config()
+	if !cfg.Enabled || !cfg.ModbusEnabled || !cfg.BACnetEnabled || !cfg.MQTTEnabled {
+		t.Fatal("config not applied correctly")
 	}
 }
 
 func TestInspectorAddRemoveRule(t *testing.T) {
 	i := NewInspector(Config{Enabled: true})
-	i.AddRule(&Rule{ID: "1", Name: "test", Protocol: ProtocolModbusTCP, Action: ActionAllow, Enabled: true})
-	if i.Count() != 1 {
-		t.Fatal("expected 1 rule")
+	r := &Rule{ID: "rule-1", Name: "Modbus Read", Protocol: ProtocolModbusTCP, Action: ActionBlock, Enabled: true}
+	if err := i.AddRule(r); err != nil {
+		t.Fatalf("add rule: %v", err)
 	}
-	i.RemoveRule("1")
-	if i.Count() != 0 {
-		t.Fatal("expected 0 rules")
+	if err := i.AddRule(r); err == nil {
+		t.Fatal("expected error adding duplicate rule")
+	}
+	if i.CountRules() != 1 {
+		t.Fatalf("expected 1 rule, got %d", i.CountRules())
+	}
+	if err := i.RemoveRule("rule-1"); err != nil {
+		t.Fatalf("remove rule: %v", err)
+	}
+	if i.CountRules() != 0 {
+		t.Fatal("expected 0 rules after removal")
+	}
+}
+
+func TestInspectorEvaluate(t *testing.T) {
+	i := NewInspector(Config{Enabled: true, ModbusEnabled: true, BACnetEnabled: true, MQTTEnabled: true})
+	i.AddRule(&Rule{
+		ID:       "rule-1",
+		Name:     "Modbus Read",
+		Protocol: ProtocolModbusTCP,
+		Pattern:  `\x00\x01`,
+		Action:   ActionBlock,
+		Enabled:  true,
+	})
+
+	rule, action, matched := i.Evaluate(ProtocolModbusTCP, []byte("\x00\x01"))
+	if action != ActionBlock || rule == nil || rule.ID != "rule-1" || !matched {
+		t.Fatalf("expected block rule-1, got action=%s rule=%+v matched=%v", action, rule, matched)
+	}
+
+	rule, action, matched = i.Evaluate(ProtocolMQTT, []byte("test"))
+	if action != ActionAllow || rule != nil || matched {
+		t.Fatalf("expected allow no match, got action=%s rule=%+v matched=%v", action, rule, matched)
+	}
+}
+
+func TestInspectorDisabled(t *testing.T) {
+	i := NewInspector(Config{Enabled: false})
+	i.AddRule(&Rule{
+		ID:       "rule-1",
+		Name:     "Test",
+		Protocol: ProtocolModbusTCP,
+		Pattern:  `\x00\x01`,
+		Action:   ActionBlock,
+		Enabled:  true,
+	})
+	rule, action, matched := i.Evaluate(ProtocolModbusTCP, []byte("\x00\x01"))
+	if action != ActionAllow || matched {
+		t.Fatalf("expected allow when disabled, got action=%s matched=%v", action, matched)
+	}
+	if rule != nil {
+		t.Fatal("expected no rule matched when disabled")
+	}
+}
+
+func TestInspectorEnableDisableRule(t *testing.T) {
+	i := NewInspector(Config{Enabled: true})
+	i.AddRule(&Rule{
+		ID:       "rule-1",
+		Name:     "Test",
+		Protocol: ProtocolModbusTCP,
+		Pattern:  `\x00\x01`,
+		Action:   ActionBlock,
+		Enabled:  true,
+	})
+	_, action, matched := i.Evaluate(ProtocolModbusTCP, []byte("\x00\x01"))
+	if !matched || action != ActionBlock {
+		t.Fatal("expected block match")
+	}
+	i.EnableRule("rule-1", false)
+	_, action, matched = i.Evaluate(ProtocolModbusTCP, []byte("\x00\x01"))
+	if matched || action != ActionAllow {
+		t.Fatalf("expected allow after disabling rule, got action=%s matched=%v", action, matched)
 	}
 }

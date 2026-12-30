@@ -1,7 +1,18 @@
 package iot
 
 import (
+	"fmt"
+	"regexp"
 	"sync"
+)
+
+// Action is the action taken when an IoT/OT rule matches.
+type Action string
+
+const (
+	ActionAllow   Action = "allow"
+	ActionBlock   Action = "block"
+	ActionAlert   Action = "alert"
 )
 
 // Protocol is the IoT/OT protocol type.
@@ -13,41 +24,34 @@ const (
 	ProtocolMQTT      Protocol = "mqtt"
 )
 
-// Severity is the alert severity level.
-type Severity string
-
-const (
-	SeverityLow    Severity = "low"
-	SeverityMedium Severity = "medium"
-	SeverityHigh   Severity = "high"
-	SeverityCritical Severity = "critical"
-)
-
 // Rule is an IoT/OT protocol inspection rule.
 type Rule struct {
 	ID       string   `json:"id"`
 	Name     string   `json:"name"`
 	Protocol Protocol `json:"protocol"`
+	Pattern  string   `json:"pattern"`
 	Action   Action   `json:"action"`
 	Enabled  bool     `json:"enabled"`
 }
 
-// Action is the action to take for a matched IoT/OT rule.
-type Action string
-
-const (
-	ActionAllow Action = "allow"
-	ActionDeny  Action = "deny"
-	ActionAlert Action = "alert"
-)
+// Match checks if the rule matches payload data.
+func (r *Rule) Match(data []byte) bool {
+	if !r.Enabled {
+		return false
+	}
+	re, err := regexp.Compile(r.Pattern)
+	if err != nil {
+		return false
+	}
+	return re.Match(data)
+}
 
 // Config is the IoT/OT security configuration.
 type Config struct {
-	Enabled             bool   `json:"enabled"`
-	ModbusTCPEnabled    bool   `json:"modbus_tcp_enabled"`
-	BACnetIPEnabled     bool   `json:"bacnet_ip_enabled"`
-	MQTTEnabled         bool   `json:"mqtt_enabled"`
-	PassiveFingerprint  bool   `json:"passive_fingerprint"`  // passive device fingerprinting only
+	Enabled        bool   `json:"enabled"`
+	ModbusEnabled  bool   `json:"modbus_enabled"`
+	BACnetEnabled  bool   `json:"bacnet_enabled"`
+	MQTTEnabled    bool   `json:"mqtt_enabled"`
 }
 
 // Inspector is the IoT/OT security inspector.
@@ -71,7 +75,7 @@ func (i *Inspector) Config() Config {
 	return i.config
 }
 
-// UpdateConfig replaces the inspector configuration.
+// UpdateConfig replaces the IoT/OT configuration.
 func (i *Inspector) UpdateConfig(config Config) {
 	i.mu.Lock()
 	defer i.mu.Unlock()
@@ -79,66 +83,75 @@ func (i *Inspector) UpdateConfig(config Config) {
 }
 
 // AddRule adds an IoT/OT rule.
-func (i *Inspector) AddRule(rule *Rule) {
+func (i *Inspector) AddRule(rule *Rule) error {
 	i.mu.Lock()
 	defer i.mu.Unlock()
+
+	if _, err := regexp.Compile(rule.Pattern); err != nil {
+		return fmt.Errorf("invalid pattern %q: %w", rule.Pattern, err)
+	}
+
+	for _, r := range i.rules {
+		if r.ID == rule.ID {
+			return fmt.Errorf("rule %q already exists", rule.ID)
+		}
+	}
 	i.rules = append(i.rules, rule)
+	return nil
 }
 
 // RemoveRule removes a rule by ID.
-func (i *Inspector) RemoveRule(id string) {
+func (i *Inspector) RemoveRule(id string) error {
 	i.mu.Lock()
 	defer i.mu.Unlock()
 	for j, r := range i.rules {
 		if r.ID == id {
 			i.rules = append(i.rules[:j], i.rules[j+1:]...)
-			return
+			return nil
 		}
 	}
+	return fmt.Errorf("rule %q not found", id)
 }
 
-// EnableRule toggles a rule.
-func (i *Inspector) EnableRule(id string, enabled bool) {
+// EnableRule enables or disables a rule.
+func (i *Inspector) EnableRule(id string, enabled bool) error {
 	i.mu.Lock()
 	defer i.mu.Unlock()
 	for _, r := range i.rules {
 		if r.ID == id {
 			r.Enabled = enabled
-			return
+			return nil
 		}
 	}
+	return fmt.Errorf("rule %q not found", id)
 }
 
-// Evaluate checks protocol traffic against rules.
-func (i *Inspector) Evaluate(proto Protocol, payload []byte) (Action, *Rule) {
+// Evaluate checks a message against IoT/OT rules.
+func (i *Inspector) Evaluate(proto Protocol, payload []byte) (*Rule, Action, bool) {
 	i.mu.RLock()
 	defer i.mu.RUnlock()
 
 	if !i.config.Enabled {
-		return ActionAllow, nil
+		return nil, ActionAllow, false
 	}
 
 	for _, r := range i.rules {
-		if !r.Enabled {
+		if !r.Enabled || r.Protocol != proto {
 			continue
 		}
-		if r.Protocol == proto && i.matches(r, payload) {
-			return r.Action, r
+		if r.Match(payload) {
+			return r, r.Action, true
 		}
 	}
-	return ActionAllow, nil
+
+	return nil, ActionAllow, false
 }
 
-func (i *Inspector) matches(r *Rule, payload []byte) bool {
-	// Simplified: in production, this would parse protocol-specific PDUs
-	return true // match any payload for the protocol
-}
-
-// Rules returns all configured rules.
+// Rules returns all rules.
 func (i *Inspector) Rules() []*Rule {
 	i.mu.RLock()
 	defer i.mu.RUnlock()
-	out := make([]*Rule, len(i.rules))
+	out := make([]*Rule, 0, len(i.rules))
 	copy(out, i.rules)
 	return out
 }
@@ -148,4 +161,9 @@ func (i *Inspector) Count() int {
 	i.mu.RLock()
 	defer i.mu.RUnlock()
 	return len(i.rules)
+}
+
+// CountRules returns the number of rules.
+func (i *Inspector) CountRules() int {
+	return i.Count()
 }
