@@ -163,6 +163,45 @@ Encrypted Client Hello - TLS extension that hides SNI, limiting SNI-based filter
 **MITM**  
 Man-in-the-middle - SSL inspection architecture where the appliance terminates and re-encrypts TLS.
 
+**Antivirus**  
+Virus detection using signature-based scanning (ClamAV) and custom signatures.
+
+**DLP**  
+Data Leak Prevention - inspection of outbound traffic to prevent sensitive data exfiltration.
+
+**Anti-Spam**  
+Email spam filtering using RBL (Real-time Blackhole List) and Bayesian filtering.
+
+**Bot Detection**  
+Detection of automated traffic (credential stuffing, scraping, DDoS bots) using behavioral analysis and IP reputation.
+
+**QoS**  
+Quality of Service - traffic shaping and bandwidth management per user/application/zone.
+
+**Packet Capture**  
+Packet capture (pcap) using BPF (Berkeley Packet Filter) expressions for troubleshooting.
+
+**LDAP/AD**  
+Lightweight Directory Access Protocol / Active Directory - directory service for user identity and group management.
+
+**PKI**  
+Public Key Infrastructure - certificate authority operations: certificate issuance, revocation (CRL/OCSP).
+
+**SLA**  
+Service Level Agreement - guaranteed service levels per tenant (uptime, throughput, packet loss, latency).
+
+**Zero Trust**  
+Security model where trust is never assumed and must be continuously verified (identity + device posture).
+
+**XDP**  
+eXpress Data Path - Linux kernel feature for high-performance packet processing at the network driver level.
+
+**SASE**  
+Secure Access Service Edge - convergence of networking and security functions delivered as a cloud service.
+
+**WAF**  
+Web Application Firewall - protects web applications from attacks (SQL injection, XSS, etc.).
+
 **Edge Node**  
 Lightweight Go-based cfw appliance deployed at edge locations, managed by central orchestrator via mTLS.
 
