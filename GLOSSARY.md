@@ -208,3 +208,76 @@ Operational model where Git is the source of truth for configuration; cfw v4 syn
 **age / sops**  
 File encryption tools used to encrypt secrets in GitOps config so secrets never appear in plaintext in Git.
 
+**AI/ML threat detection**  
+Machine learning-based anomaly detection using isolation forest models running on-device via XDP.
+
+**ONNX**  
+Open Neural Network Exchange - open format for representing machine learning models.
+
+**API Gateway**  
+Full API management layer with rate limiting, OAuth2/OIDC auth, request transformation, and versioning.
+
+**Load Balancer**  
+Layer 7 load balancing with least-connections scheduling, health checks, SSL termination, and connection draining.
+
+**IoT/OT Security**  
+Protocol-specific inspection for industrial networks (Modbus TCP, BACnet/IP, MQTT) with passive device fingerprinting.
+
+**Post-quantum cryptography**  
+Cryptographic algorithms resistant to quantum computer attacks (CRYSTALS-Kyber, Dilithium).
+
+**Disaster Recovery**  
+Geographic high availability with automated failover, RPO/RTO targets, and cross-site config replication.
+
+**Service Mesh**  
+Service-to-service security with sidecar proxies, mTLS, and service identity within Kubernetes clusters.
+
+**Compliance Automation**  
+Continuous PCI-DSS/HIPAA/GDPR auditing with automated remediation and evidence collection.
+
+
+**VRF**  
+Virtual Routing and Forwarding - multiple isolated routing table instances on a single appliance, enabling multi-tenancy.
+
+**Route leaking**  
+Controlled route advertisement between VRFs for shared services (DNS, NTP, internet egress).
+
+**IPS**  
+Intrusion Prevention System - signature-based deep packet inspection that drops or alerts on known exploit patterns.
+
+**Aho-Corasick**  
+String matching algorithm used for efficient multi-pattern IPS rule evaluation.
+
+**Suricata**  
+Open-source IDS/IPS engine; cfw v4 is compatible with Suricata rule format.
+
+**ZTNA**  
+Zero Trust Network Access - identity-based access control where trust is established per-session via identity (OIDC) and device posture (mTLS), not network location.
+
+**OIDC**  
+OpenID Connect - authentication layer on top of OAuth 2.0, used for ZTNA user authentication.
+
+**mTLS**  
+Mutual TLS - both client and server present certificates, used for device identity in ZTNA.
+
+**JWT**  
+JSON Web Token - stateless, signed access token used in ZTNA with short expiry.
+
+**SD-WAN application-aware**  
+Path selection based on application type (DSCP-marked) rather than just destination prefix.
+
+**DSCP**  
+Differentiated Services Code Point - IP header field used to mark traffic class for QoS and SD-WAN link selection.
+
+**Prometheus**  
+Open-source monitoring system; cfw v4 exposes `cfw_*` metrics via HTTP endpoint.
+
+**IPFIX**  
+IP Flow Information Export - flow telemetry protocol (see ADR 0016).
+
+**GitOps**  
+Operational model where Git is the source of truth for configuration; cfw v4 syncs from Git repo and drifts are detected/remediated.
+
+**age / sops**  
+File encryption tools used to encrypt secrets in GitOps config so secrets never appear in plaintext in Git.
+

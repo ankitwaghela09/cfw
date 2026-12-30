@@ -1,6 +1,7 @@
 package observability
 
 import (
+	"sort"
 	"sync"
 	"time"
 )
@@ -108,10 +109,16 @@ func (r *Registry) All() []*Metric {
 }
 
 // metricKey builds a unique key from name + labels.
+// Label keys are sorted to ensure deterministic key generation.
 func metricKey(name string, labels map[string]string) string {
 	key := name
-	for k, v := range labels {
-		key += "|" + k + "=" + v
+	keys := make([]string, 0, len(labels))
+	for k := range labels {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		key += "|" + k + "=" + labels[k]
 	}
 	return key
 }

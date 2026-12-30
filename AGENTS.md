@@ -23,9 +23,17 @@
 - `pkg/ztna` — Zero Trust Network Access with OIDC + mTLS (v4)
 - `pkg/observability` — Prometheus metrics + distributed tracing (v4)
 - `pkg/gitops` — GitOps config sync from Git repo (v4)
+- `pkg/ai` — AI/ML threat detection with isolation forest (v5)
+- `pkg/apigw` — API Gateway with OAuth2/API keys + rate limiting (v5)
+- `pkg/lb` — Layer 7 load balancer with least-connections (v5)
+- `pkg/iot` — IoT/OT security (Modbus, BACnet, MQTT) (v5)
+- `pkg/pqc` — Post-quantum cryptography (Kyber/Dilithium) (v5)
+- `pkg/dr` — Disaster Recovery with active-active HA (v5)
+- `pkg/sm` — Service Mesh with sidecar + mTLS (v5)
+- `pkg/compliance` — PCI-DSS/HIPAA/GDPR compliance automation (v5)
 - `web/` — Next.js/React GUI (app/, components/, lib/, package.json, Tailwind config, Playwright E2E tests in tests/)
 - `packaging/` — Debian disk image build (Packer + debootstrap + hardening scripts)
-- `docs/` — install/HA/VPN runbooks + ADRs (0001-0026)
+- `docs/` — install/HA/VPN runbooks + ADRs (0001-0034)
 - `tests/` — Go unit + integration tests
 
 ## Key decisions (recorded in docs/adr/)
@@ -55,9 +63,17 @@
 - ADR 0024: Application-Aware SD-WAN
 - ADR 0025: Observability (Prometheus + tracing)
 - ADR 0026: GitOps config sync
+- ADR 0027: AI/ML Threat Detection (isolation forest, ONNX)
+- ADR 0028: API Gateway (OAuth2 + API keys, token bucket)
+- ADR 0029: Load Balancer (least connections, health checks)
+- ADR 0030: IoT/OT Security (Modbus, BACnet, MQTT)
+- ADR 0031: Quantum-Safe Cryptography (Kyber-768, Dilithium-3)
+- ADR 0032: Disaster Recovery (active-active, RPO 5min, RTO 30min)
+- ADR 0033: Service Mesh (sidecar, integrate with existing PKI)
+- ADR 0034: Compliance Automation (PCI-DSS/HIPAA/GDPR)
 
 ## Next step
-cfw v4 fully implemented (Q1-Q30). All design decisions locked and code complete.
+cfw v5 fully implemented (Q1-Q30). All design decisions locked and code complete.
 
 ## Glossary
 See `GLOSSARY.md`.
