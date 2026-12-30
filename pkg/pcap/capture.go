@@ -6,32 +6,32 @@ import (
 	"time"
 )
 
-// Filter is a packet capture filter using BPF expressions.
+// Filter is a packet capture filter.
 type Filter struct {
-	Expression string `json:"expression"` // BPF expression
-	Interface  string `json:"interface"`  // Interface to capture on
-	SnapLen    int    `json:"snap_len"`   // Snapshot length (bytes per packet)
+	Expression string `json:"expression"`
+	Interface  string `json:"interface"`
+	SnapLen    int    `json:"snap_len"`
 }
 
 // Config is the packet capture configuration.
 type Config struct {
 	Enabled      bool   `json:"enabled"`
-	CaptureDir   string `json:"capture_dir"`   // Directory for capture files
-	MaxFileSize  int64  `json:"max_file_size"` // Max file size before rotation (bytes)
-	MaxFiles     int    `json:"max_files"`     // Max number of capture files
+	CaptureDir   string `json:"capture_dir"`
+	MaxFileSize  int64  `json:"max_file_size"`
+	MaxFiles     int    `json:"max_files"`
 }
 
-// CaptureSession is an active packet capture session.
+// CaptureSession is a packet capture session.
 type CaptureSession struct {
-	ID        string    `json:"id"`
-	Name      string    `json:"name"`
-	Filter    Filter    `json:"filter"`
-	StartTime time.Time `json:"start_time"`
-	EndTime   time.Time `json:"end_time,omitempty"`
-	PacketCount uint64  `json:"packet_count"`
-	ByteCount   uint64  `json:"byte_count"`
-	Status      string  `json:"status"` // running, stopped, error
-	OutputFile  string  `json:"output_file"` // Output pcap file path
+	ID          string    `json:"id"`
+	Name        string    `json:"name"`
+	Filter      Filter    `json:"filter"`
+	StartTime   time.Time `json:"start_time"`
+	EndTime     time.Time `json:"end_time,omitempty"`
+	PacketCount uint64    `json:"packet_count"`
+	ByteCount   uint64    `json:"byte_count"`
+	Status      string    `json:"status"`
+	OutputFile  string    `json:"output_file"`
 }
 
 // Manager is the packet capture manager.

@@ -5,29 +5,19 @@ import (
 	"sync"
 )
 
-// PolicyClass is the traffic class for QoS.
-type PolicyClass string
-
-const (
-	ClassCritical PolicyClass = "critical"    // Critical traffic (VoIP, etc.)
-	ClassHigh     PolicyClass = "high"        // High priority
-	ClassMedium   PolicyClass = "medium"      // Normal priority
-	ClassLow      PolicyClass = "low"         // Low priority (bulk transfers)
-)
-
 // Rule is a QoS rule.
 type Rule struct {
-	ID          string       `json:"id"`
-	Name        string       `json:"name"`
-	SrcZone     string       `json:"src_zone"`
-	DstZone     string       `json:"dst_zone"`
-	SrcAddr     string       `json:"src_addr"`      // Source address/CIDR
-	DstAddr     string       `json:"dst_addr"`      // Destination address/CIDR
-	Service     string       `json:"service"`       // Service/protocol
-	Class       PolicyClass  `json:"class"`         // Traffic class
-	BandwidthKbps uint64     `json:"bandwidth_kbps"` // Bandwidth limit in Kbps
-	Priority    int        `json:"priority"`      // Priority (1=highest)
-	Enabled     bool       `json:"enabled"`
+	ID          string   `json:"id"`
+	Name        string   `json:"name"`
+	SrcZone     string   `json:"src_zone"`
+	DstZone     string   `json:"dst_zone"`
+	SrcAddr     string   `json:"src_addr"`
+	DstAddr     string   `json:"dst_addr"`
+	Service     string   `json:"service"`
+	Class       string   `json:"class"`       // critical, high, medium, low
+	BandwidthKbps uint64  `json:"bandwidth_kbps"`
+	Priority    int      `json:"priority"`
+	Enabled     bool     `json:"enabled"`
 }
 
 // Match checks if the rule matches traffic.
@@ -55,9 +45,9 @@ func (r *Rule) Match(srcZone, dstZone, srcAddr, dstAddr, service string) bool {
 
 // Config is the QoS configuration.
 type Config struct {
-	Enabled        bool   `json:"enabled"`
-	DefaultBandwidthKbps uint64 `json:"default_bandwidth_kbps"` // Default bandwidth limit
-	MaxBandwidthKbps uint64 `json:"max_bandwidth_kbps"`   // Maximum total bandwidth
+	Enabled            bool   `json:"enabled"`
+	DefaultBandwidthKbps uint64 `json:"default_bandwidth_kbps"`
+	MaxBandwidthKbps   uint64 `json:"max_bandwidth_kbps"`
 }
 
 // Manager is the QoS manager.
@@ -93,7 +83,6 @@ func (m *Manager) UpdateConfig(config Config) {
 func (m *Manager) AddRule(rule *Rule) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-
 	m.rules = append(m.rules, rule)
 	return nil
 }
@@ -156,11 +145,10 @@ func (m *Manager) Count() int {
 	return len(m.rules)
 }
 
-// GetBandwidthLimit returns the bandwidth limit for a rule (or default).
+// GetBandwidthLimit returns the bandwidth limit for a rule.
 func (m *Manager) GetBandwidthLimit(rule *Rule) uint64 {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
-
 	if rule.BandwidthKbps > 0 {
 		return rule.BandwidthKbps
 	}

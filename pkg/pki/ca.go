@@ -26,10 +26,10 @@ const (
 // Config is the PKI configuration.
 type Config struct {
 	Enabled        bool   `json:"enabled"`
-	CACertPath     string `json:"ca_cert_path"`      // CA certificate path
-	CAKeyPath      string `json:"ca_key_path"`       // CA private key path
-	CertDir        string `json:"cert_dir"`          // Certificate storage directory
-	DefaultValidity int   `json:"default_validity"`  // Default certificate validity (days)
+	CACertPath     string `json:"ca_cert_path"`
+	CAKeyPath      string `json:"ca_key_path"`
+	CertDir        string `json:"cert_dir"`
+	DefaultValidity int   `json:"default_validity"`
 }
 
 // Manager is the PKI manager.
@@ -38,8 +38,8 @@ type Manager struct {
 	config  Config
 	caCert  *x509.Certificate
 	caKey   *ecdsa.PrivateKey
-	certs   map[string]*x509.Certificate // cert serial -> certificate
-	revoked map[string]bool              // serial -> revoked
+	certs   map[string]*x509.Certificate
+	revoked map[string]bool
 }
 
 // NewManager creates a PKI manager.
@@ -74,7 +74,6 @@ func (m *Manager) LoadCA() error {
 		return fmt.Errorf("CA certificate or key path not configured")
 	}
 
-	// Load CA certificate
 	certPEM, err := os.ReadFile(m.config.CACertPath)
 	if err != nil {
 		return fmt.Errorf("read CA certificate: %w", err)
@@ -88,7 +87,6 @@ func (m *Manager) LoadCA() error {
 		return fmt.Errorf("parse CA certificate: %w", err)
 	}
 
-	// Load CA key
 	keyPEM, err := os.ReadFile(m.config.CAKeyPath)
 	if err != nil {
 		return fmt.Errorf("read CA key: %w", err)
