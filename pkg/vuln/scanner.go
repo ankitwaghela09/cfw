@@ -18,7 +18,7 @@ const (
 
 // Vulnerability is a vulnerability entry from CVE/NVD.
 type Vulnerability struct {
-	ID          string    `json:"id"`          // CVE-YYYY-NNNN
+	ID          string    `json:"id"`
 	Title       string    `json:"title"`
 	Description string    `json:"description"`
 	Severity    Severity  `json:"severity"`
@@ -38,24 +38,24 @@ type Asset struct {
 	Ports        []uint16  `json:"ports"`
 	Services     []string  `json:"services"`
 	LastSeen     time.Time `json:"last_seen"`
-	Vulnerabilities []string `json:"vulnerabilities"` // CVE IDs
+	Vulnerabilities []string `json:"vulnerabilities"`
 }
 
 // Config is the vulnerability scanning configuration.
 type Config struct {
 	Enabled         bool   `json:"enabled"`
-	ScanInterval    int    `json:"scan_interval"`    // seconds (default 3600 = 1 hour)
-	CVEFeedURL      string `json:"cve_feed_url"`      // CVE/NVD feed URL
-	ScanSubnets     []string `json:"scan_subnets"`     // Subnets to scan
-	MaxConcurrent   int    `json:"max_concurrent"`   // Max concurrent scans
+	ScanInterval    int    `json:"scan_interval"`    // seconds
+	CVEFeedURL      string `json:"cve_feed_url"`
+	ScanSubnets     []string `json:"scan_subnets"`
+	MaxConcurrent   int    `json:"max_concurrent"`
 }
 
 // Scanner is the vulnerability scanner.
 type Scanner struct {
 	mu      sync.RWMutex
 	config  Config
-	vulns   map[string]*Vulnerability // CVE ID -> vulnerability
-	assets  map[string]*Asset         // IP -> asset
+	vulns   map[string]*Vulnerability
+	assets  map[string]*Asset
 }
 
 // NewScanner creates a vulnerability scanner.
