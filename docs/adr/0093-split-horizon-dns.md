@@ -1,7 +1,7 @@
 # ADR 0093 — Split-Horizon DNS (v8)
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 Original v7 goal listed split-horizon DNS but it was never implemented. `pkg/dnsfilter` does block/allow but has no views by source zone. FortiGate resolves the same domain to different IPs depending on requester zone.
