@@ -1,7 +1,7 @@
 # ADR 0095 — SSL VPN (web + tunnel mode) (v8)
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 `pkg/vpn` covers IPsec + WireGuard only. FortiGate's SSL VPN (web mode portal + tunnel mode) is a key remote-access feature, used with FortiClient.
