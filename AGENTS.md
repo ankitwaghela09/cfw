@@ -31,9 +31,12 @@
 - `pkg/dr` — Disaster Recovery with active-active HA (v5)
 - `pkg/sm` — Service Mesh with sidecar + mTLS (v5)
 - `pkg/compliance` — PCI-DSS/HIPAA/GDPR compliance automation (v5)
+- `pkg/edge` — Edge node agent with heartbeat/config sync/firmware (v6)
+- `pkg/edgeai` — Edge AI inference with isolation forest (v6)
+- `pkg/edgebpf` — eBPF observability at edge (v6)
 - `web/` — Next.js/React GUI (app/, components/, lib/, package.json, Tailwind config, Playwright E2E tests in tests/)
 - `packaging/` — Debian disk image build (Packer + debootstrap + hardening scripts)
-- `docs/` — install/HA/VPN runbooks + ADRs (0001-0034)
+- `docs/` — install/HA/VPN runbooks + ADRs (0001-0045)
 - `tests/` — Go unit + integration tests
 
 ## Key decisions (recorded in docs/adr/)
@@ -71,9 +74,20 @@
 - ADR 0032: Disaster Recovery (active-active, RPO 5min, RTO 30min)
 - ADR 0033: Service Mesh (sidecar, integrate with existing PKI)
 - ADR 0034: Compliance Automation (PCI-DSS/HIPAA/GDPR)
+- ADR 0035: Distributed Edge Architecture
+- ADR 0036: Edge Orchestration
+- ADR 0037: Edge AI Inference
+- ADR 0038: eBPF Observability
+- ADR 0039: Per-Tenant SLA
+- ADR 0040: GitOps DR
+- ADR 0041: API Gateway v6
+- ADR 0042: Edge Firmware
+- ADR 0043: Edge Metrics
+- ADR 0044: Edge Resource Limits
+- ADR 0045: Edge API
 
 ## Next step
-cfw v5 fully implemented (Q1-Q30). All design decisions locked and code complete.
+cfw v6 fully implemented (Q1-Q30). All design decisions locked and code complete.
 
 ## Glossary
 See `GLOSSARY.md`.

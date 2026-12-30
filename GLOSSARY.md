@@ -163,6 +163,37 @@ Encrypted Client Hello - TLS extension that hides SNI, limiting SNI-based filter
 **MITM**  
 Man-in-the-middle - SSL inspection architecture where the appliance terminates and re-encrypts TLS.
 
+**Edge Node**  
+Lightweight Go-based cfw appliance deployed at edge locations, managed by central orchestrator via mTLS.
+
+**Edge Orchestrator**  
+Central cfw instance that manages edge nodes, pushes config/firmware, and aggregates metrics.
+
+**Zero-Touch Provisioning**  
+Edge nodes auto-register with orchestrator on first boot using device certificate.
+
+**Diskless PXE Boot**  
+Edge nodes boot from network via PXE, no local storage required.
+
+**Star Topology**  
+Edge nodes communicate only with orchestrator, not directly with each other.
+
+**Edge AI Inference**  
+AI/ML threat detection running locally on edge nodes using ONNX models synced from orchestrator.
+
+**eBPF Observability**  
+Kernel-level packet tracing at edge nodes, exported via OpenTelemetry to Jaeger/Zipkin.
+
+**Per-Tenant SLA**  
+Service level agreements per tenant with uptime, throughput, packet loss, latency metrics and billing.
+
+**Active-Active DR**  
+Disaster recovery with multiple sites simultaneously active, automatic failover and failback.
+
+**PXE Boot**  
+Preboot Execution Environment - network boot protocol for diskless edge nodes.
+
+
 **VRF**  
 Virtual Routing and Forwarding - multiple isolated routing table instances on a single appliance, enabling multi-tenancy.
 
