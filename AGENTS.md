@@ -1,46 +1,51 @@
 # cfw — Custom Firewall (FortiGate-like appliance)
 
 ## Project codes
-`cfw` — see `D:\personal\AGENTS.md` Current Project Codes table.
+cfw — see D:\personal\AGENTS.md Current Project Codes table.
 
 ## Structure
-- `cmd/cfwd` — Go daemon (REST API, nftables renderer, HA sync)
-- `cmd/cfwctl` — Go CLI (FortiGate-style `config`/`set`/`get`/`diag`)
-- `pkg/nftables` — nftables rule rendering
-- `pkg/policy` — firewall policy model (first-match, top-down)
-- `pkg/ha` — keepalived/VRRP VIP failover + config sync
-- `pkg/vpn` — IPsec + WireGuard tunnel management
-- `pkg/acme` — ACME/Let's Encrypt certificate client + auto-renewal
-- `pkg/dataplane/xdp` — XDP/eBPF fast-path data plane (Linux)
-- `pkg/router` — BGP + OSPF dynamic routing (v3)
-- `pkg/webfilter` — SNI/URL category web filtering (v3)
-- `pkg/appfilter` — Signature-based application identification (v3)
-- `pkg/sslinspection` — Full MITM SSL inspection (v3)
-- `pkg/flow` — NetFlow v9 + IPFIX exporter (v3)
-- `pkg/proxy` — Transparent HTTP proxy + WAF (v3)
-- `pkg/vrf` — VRF/multi-tenancy with route leaking (v4)
-- `pkg/ips` — Intrusion Prevention System with Suricata-compatible rules (v4)
-- `pkg/ztna` — Zero Trust Network Access with OIDC + mTLS (v4)
-- `pkg/observability` — Prometheus metrics + distributed tracing (v4)
-- `pkg/gitops` — GitOps config sync from Git repo (v4)
-- `pkg/ai` — AI/ML threat detection with isolation forest (v5)
-- `pkg/apigw` — API Gateway with OAuth2/API keys + rate limiting (v5)
-- `pkg/lb` — Layer 7 load balancer with least-connections (v5)
-- `pkg/iot` — IoT/OT security (Modbus, BACnet, MQTT) (v5)
-- `pkg/pqc` — Post-quantum cryptography (Kyber/Dilithium) (v5)
-- `pkg/dr` — Disaster Recovery with active-active HA (v5)
-- `pkg/sm` — Service Mesh with sidecar + mTLS (v5)
-- `pkg/compliance` — PCI-DSS/HIPAA/GDPR compliance automation (v5)
-- `pkg/edge` — Edge node agent with heartbeat/config sync/firmware (v6)
-- `pkg/edgeai` — Edge AI inference with isolation forest (v6)
-- `pkg/edgebpf` — eBPF observability at edge (v6)
-- `web/` — Next.js/React GUI (app/, components/, lib/, package.json, Tailwind config, Playwright E2E tests in tests/)
-- `packaging/` — Debian disk image build (Packer + debootstrap + hardening scripts)
-- `docs/` — install/HA/VPN runbooks + ADRs (0001-0045)
-- `tests/` — Go unit + integration tests
+- cmd/cfwd — Go daemon (REST API, nftables renderer, HA sync)
+- cmd/cfwctl — Go CLI (FortiGate-style config/set/get/diag)
+- pkg/nftables — nftables rule rendering
+- pkg/policy — firewall policy model (first-match, top-down)
+- pkg/ha — keepalived/VRRP VIP failover + config sync
+- pkg/vpn — IPsec + WireGuard tunnel management
+- pkg/acme — ACME/Let's Encrypt certificate client + auto-renewal
+- pkg/dataplane/xdp — XDP/eBPF fast-path data plane (Linux)
+- pkg/router — BGP + OSPF dynamic routing (v3)
+- pkg/webfilter — SNI/URL category web filtering (v3)
+- pkg/appfilter — Signature-based application identification (v3)
+- pkg/sslinspection — Full MITM SSL inspection (v3)
+- pkg/flow — NetFlow v9 + IPFIX exporter (v3)
+- pkg/proxy — Transparent HTTP proxy + WAF (v3)
+- pkg/vrf — VRF/multi-tenancy with route leaking (v4)
+- pkg/ips — Intrusion Prevention System with Suricata-compatible rules (v4)
+- pkg/ztna — Zero Trust Network Access with OIDC + mTLS (v4)
+- pkg/observability — Prometheus metrics + distributed tracing (v4)
+- pkg/gitops — GitOps config sync from Git repo (v4)
+- pkg/ai — AI/ML threat detection with isolation forest (v5)
+- pkg/apigw — API Gateway with OAuth2/API keys + rate limiting (v5)
+- pkg/lb — Layer 7 load balancer with least-connections (v5)
+- pkg/iot — IoT/OT security (Modbus, BACnet, MQTT) (v5)
+- pkg/pqc — Post-quantum cryptography (Kyber/Dilithium) (v5)
+- pkg/dr — Disaster Recovery with active-active HA (v5)
+- pkg/sm — Service Mesh with sidecar + mTLS (v5)
+- pkg/compliance — PCI-DSS/HIPAA/GDPR compliance automation (v5)
+- pkg/vrf — VRF/multi-tenancy with route leaking (v4)
+- pkg/edge — Edge node agent with heartbeat/config sync/firmware (v6)
+- pkg/edgeai — Edge AI inference with isolation forest (v6)
+- pkg/edgebpf — eBPF observability at edge (v6)
+- pkg/enforcement — Enforcement point agent (v7)
+- pkg/zero-trust — Central Zero Trust control plane (v7)
+- pkg/tenant-sla — Per-tenant SLA management (v7)
+- web/ — Next.js/React GUI (app/, components/, lib/, package.json, Tailwind config, Playwright E2E tests in tests/)
+- packaging/ — Debian disk image build (Packer + debootstrap + hardening scripts)
+- docs/ — install/HA/VPN runbooks + ADRs (0001-0064)
+- 	ests/ — Go unit + integration tests
 
 ## Key decisions (recorded in docs/adr/)
-- ADR 0001: Linux nftables data plane, direct `nft` CLI calls
+- ADR 0001: Linux nftables data plane, direct 
+ft CLI calls
 - ADR 0002: Go backend, single static binary
 - ADR 0003: SQLite configuration storage
 - ADR 0004: In-place upgrade + mandatory config backup
@@ -85,12 +90,31 @@
 - ADR 0043: Edge Metrics
 - ADR 0044: Edge Resource Limits
 - ADR 0045: Edge API
+- ADR 0046: Edge Enforcement
+- ADR 0047: AI/ML Autonomous Remediation
+- ADR 0048: New Connectivity (satellite/QKD deferred)
+- ADR 0049: GitOps Config Sync (drift auto-remediation)
+- ADR 0050: Observability (eBPF + distributed tracing)
+- ADR 0051: Tenant SLA
+- ADR 0052: Edge AI Inference
+- ADR 0053: API Gateway v7
+- ADR 0054: Disaster Recovery Multi-Region
+- ADR 0055: Edge Enforcement (enforcement point agent)
+- ADR 0056: Edge Orchestration
+- ADR 0057: AI/ML Auto-remediation (human-in-the-loop)
+- ADR 0058: Connectivity (satellite/QKD deferred)
+- ADR 0059: GitOps DR (drift auto-remediation)
+- ADR 0060: Observability (eBPF + distributed tracing)
+- ADR 0061: Tenant SLA
+- ADR 0062: Edge AI Inference
+- ADR 0063: API Gateway v7
+- ADR 0064: Disaster Recovery Multi-Region
 
 ## Next step
-cfw v6 fully implemented (Q1-Q30). All design decisions locked and code complete.
+cfw v7 fully implemented (Q1-Q30). All design decisions locked and code complete.
 
 ## Glossary
-See `GLOSSARY.md`.
+See GLOSSARY.md.
 
 ## Next step
-Pick a component to implement first (recommended: `pkg/policy` or `cmd/cfwctl`).
+Pick a component to implement first (recommended: pkg/policy or cmd/cfwctl).
