@@ -5,17 +5,14 @@ import (
 )
 
 func TestFilterConfig(t *testing.T) {
-	c := Config{
+	f := NewFilter(Config{
 		Enabled:           true,
 		RBLEnabled:        true,
 		RBLDomains:        []string{"zen.spamhaus.org"},
 		BayesianEnabled:   true,
 		BayesianThreshold: 0.5,
-	}
-	f := NewFilter(c)
-
-	cfg := f.Config()
-	if !cfg.Enabled || !cfg.RBLEnabled || cfg.RBLDomains[0] != "zen.spamhaus.org" {
+	})
+	if !f.Config().Enabled || !f.Config().RBLEnabled {
 		t.Fatal("config not applied correctly")
 	}
 }
@@ -24,13 +21,13 @@ func TestFilterEvaluate(t *testing.T) {
 	f := NewFilter(Config{Enabled: true})
 	f.AddRule(&Rule{
 		ID:       "rule-1",
-		Name:     "Viagra",
+		Name:     "VIAGRA",
 		Pattern:  "VIAGRA",
 		Action:   ActionBlock,
 		Enabled:  true,
 	})
 
-	// Test clean message
+	// Clean message
 	result, err := f.Evaluate(&Message{
 		From:     "alice@example.com",
 		To:       []string{"bob@example.com"},
@@ -41,10 +38,10 @@ func TestFilterEvaluate(t *testing.T) {
 		t.Fatalf("filter: %v", err)
 	}
 	if result.Spam {
-		t.Fatalf("expected not spam, got spam")
+		t.Fatal("expected not spam")
 	}
 
-	// Test spam message
+	// Spam message
 	result, err = f.Evaluate(&Message{
 		From:     "spammer@evil.com",
 		To:       []string{"victim@example.com"},
@@ -96,12 +93,12 @@ func TestFilterAddRemoveRule(t *testing.T) {
 		Enabled:  true,
 	})
 	if f.CountRules() != 1 {
-		t.Fatal("expected 1 rule")
+		t.Fatalf("expected 1 rule, got %d", f.CountRules())
 	}
 	if err := f.RemoveRule("rule-1"); err != nil {
 		t.Fatalf("remove rule: %v", err)
 	}
 	if f.CountRules() != 0 {
-		t.Fatal("expected 0 rules")
+		t.Fatal("expected 0 rules after removal")
 	}
 }

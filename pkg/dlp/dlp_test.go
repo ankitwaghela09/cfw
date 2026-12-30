@@ -15,9 +15,14 @@ func TestDLPConfig(t *testing.T) {
 func TestDLPAddRemoveRule(t *testing.T) {
 	i := NewInspector(Config{Enabled: true})
 
-	r := &Rule{ID: "rule-1", Name: "Credit Card", Category: CategoryCreditCard,
-		Pattern: `\\b\\d{4}[- ]?\\d{4}[- ]?\\d{4}[- ]?\\d{4}\\b`,
-		Action: ActionBlock, Enabled: true}
+	r := &Rule{
+		ID:       "rule-1",
+		Name:     "Credit Card",
+		Category: CategoryCreditCard,
+		Pattern:  `\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}`,
+		Action:   ActionBlock,
+		Enabled:  true,
+	}
 	if err := i.AddRule(r); err != nil {
 		t.Fatalf("add rule: %v", err)
 	}
@@ -44,7 +49,7 @@ func TestInspectorEvaluate(t *testing.T) {
 		ID:       "rule-1",
 		Name:     "Credit Card",
 		Category: CategoryCreditCard,
-		Pattern:  `[0-9]{4}[- ]?[0-9]{4}[- ]?[0-9]{4}[- ]?[0-9]{4}`,
+		Pattern:  `\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}`,
 		Action:   ActionBlock,
 		Enabled:  true,
 	})
@@ -66,7 +71,7 @@ func TestInspectorDisabled(t *testing.T) {
 		ID:       "rule-1",
 		Name:     "Test",
 		Category: CategoryCreditCard,
-		Pattern:  `[0-9]{4}`,
+		Pattern:  `\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}`,
 		Action:   ActionBlock,
 		Enabled:  true,
 	})
@@ -83,19 +88,19 @@ func TestInspectorEnableDisableRule(t *testing.T) {
 		ID:       "rule-1",
 		Name:     "Test",
 		Category: CategoryCreditCard,
-		Pattern:  `[0-9]{4}`,
+		Pattern:  `\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}`,
 		Action:   ActionBlock,
 		Enabled:  true,
 	})
 
-	action, _, matched := i.Evaluate([]byte("1234-5678"))
+	action, _, matched := i.Evaluate([]byte("1234-5678-9012-3456"))
 	if !matched || action != ActionBlock {
 		t.Fatal("expected block match")
 	}
 
 	i.EnableRule("rule-1", false)
 
-	action, _, matched = i.Evaluate([]byte("1234-5678"))
+	action, _, matched = i.Evaluate([]byte("1234-5678-9012-3456"))
 	if matched || action != ActionAllow {
 		t.Fatalf("expected allow after disabling rule, got action=%s matched=%v", action, matched)
 	}

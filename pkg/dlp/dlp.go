@@ -149,14 +149,10 @@ func (i *Inspector) Count() int {
 	return len(i.rules)
 }
 
-// CountRules returns the number of rules.
 func (i *Inspector) CountRules() int {
-	i.mu.RLock()
-	defer i.mu.RUnlock()
-	return len(i.rules)
+	return i.Count()
 }
 
-// Evaluate checks data against DLP rules.
 func (i *Inspector) Evaluate(data []byte) (Action, *Rule, bool) {
 	return i.Inspect(data)
 }
