@@ -1,0 +1,8 @@
+*.qcow2
+*.qcow2.gz
+*.box
+*.iso
+debs/
+bin/
+packer-files/
+*.log

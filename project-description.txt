@@ -1,0 +1,6 @@
+Code: cfw
+Name: Custom Firewall
+Description: Custom firewall like FortiGate — perimeter/edge firewall for internal use, packet filtering, NAT, VPN/site-to-site, rules engine, logging.
+Stack: TBD
+Key paths: projects\cfw\project-description.txt
+Status/notes: New project — scaffolded per D:\personal\AGENTS.md conventions.

@@ -1,0 +1,19 @@
+# Debian 12 base packages for cfw firewall appliance
+nftables
+keepalived
+strongswan-starter
+strongswan-charon
+wireguard-tools
+iproute2
+iptables
+ca-certificates
+openssh-server
+sudo
+curl
+gnupg
+lsb-release
+apparmor
+unattended-upgrades
+cron
+logrotate
+bash-completion

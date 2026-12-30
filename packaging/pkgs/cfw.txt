@@ -1,0 +1,3 @@
+# cfw appliance packages (built as .deb on CI)
+cfwd
+cfwctl
