@@ -1,7 +1,7 @@
 # ADR 0094 — DoS / DDoS Flood Protection (v8)
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 `pkg/ips` detects exploit signatures but not volumetric floods (SYN/UDP/ICMP). FortiGate has DoS policies with anomaly detection and flood thresholds.
