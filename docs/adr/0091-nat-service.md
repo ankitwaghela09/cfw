@@ -1,7 +1,7 @@
 # ADR 0091 — NAT Service (v8)
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 v7's `pkg/nftables` renderer can emit SNAT/DNAT/masquerade rules and `pkg/policy` has NATMode, but cfw has no NAT management service: no Virtual IPs (VIPs/port forwarding), no 1:1 NAT, no NAT pools, no central NAT policy rules. FortiGate exposes these as core NAT features.
